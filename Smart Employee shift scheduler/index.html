@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Employee Shift Scheduler</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ADMIN LOGIN -->
+    <section id="loginPage" class="login-box">
+        <h1>Admin Login</h1>
+        <p>Smart Employee Shift Scheduler</p>
+
+        <form id="loginForm">
+            <label for="username">Username</label>
+            <input type="text" id="username"
+                   placeholder="Enter username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password"
+                   placeholder="Enter password" required>
+
+            <button type="submit">Login</button>
+            <p id="loginMessage"></p>
+        </form>
+    </section>
+
+    <!-- MAIN APPLICATION -->
+    <div id="appPage" hidden>
+
+        <header>
+            <h1>Smart Employee Shift Scheduler</h1>
+            <p>Manage employee shifts easily</p>
+            <button id="logoutButton" class="logout-btn">
+                Logout
+            </button>
+        </header>
+
+        <main>
+
+            <!-- DASHBOARD -->
+            <section class="dashboard">
+                <div class="card">
+                    <h3>Total Employees</h3>
+                    <p id="totalEmployees">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Morning Shifts</h3>
+                    <p id="morningCount">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Afternoon Shifts</h3>
+                    <p id="afternoonCount">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Night Shifts</h3>
+                    <p id="nightCount">0</p>
+                </div>
+            </section>
+
+            <!-- EMPLOYEE REGISTRATION -->
+            <section class="panel">
+                <h2>Employee Registration</h2>
+
+                <form id="employeeForm">
+
+                    <input type="hidden"
+                           id="editIndex" value="-1">
+
+                    <label for="employeeName">
+                        Employee Name
+                    </label>
+                    <input type="text"
+                           id="employeeName"
+                           placeholder="Enter employee name"
+                           required>
+
+                    <label for="employeeRole">
+                        Job Role
+                    </label>
+                    <input type="text"
+                           id="employeeRole"
+                           placeholder="Enter job role"
+                           required>
+
+                    <label for="shiftDate">
+                        Shift Date
+                    </label>
+                    <input type="date"
+                           id="shiftDate" required>
+
+                    <label for="shift">
+                        Select Shift
+                    </label>
+                    <select id="shift" required>
+                        <option value="">Choose shift</option>
+                        <option value="Morning">Morning</option>
+                        <option value="Afternoon">Afternoon</option>
+                        <option value="Night">Night</option>
+                    </select>
+
+                    <button type="submit" id="submitButton">
+                        Add Employee
+                    </button>
+
+                    <button type="button"
+                            id="cancelEditButton"
+                            hidden>
+                        Cancel Edit
+                    </button>
+                </form>
+            </section>
+
+            <!-- EMPLOYEE SCHEDULE -->
+            <section class="panel">
+                <h2>Employee Shift Schedule</h2>
+
+                <div class="filters">
+                    <input type="search"
+                           id="searchEmployee"
+                           placeholder="Search employee...">
+
+                    <select id="filterShift">
+                        <option value="All">All Shifts</option>
+                        <option value="Morning">Morning</option>
+                        <option value="Afternoon">Afternoon</option>
+                        <option value="Night">Night</option>
+                    </select>
+
+                    <button type="button" id="exportButton">
+                        Export CSV
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Job Role</th>
+                                <th>Date</th>
+                                <th>Shift</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="employeeList"></tbody>
+                    </table>
+                </div>
+
+                <p id="emptyMessage" hidden>
+                    No employees found.
+                </p>
+                <p id="recordCount">0 records</p>
+            </section>
+
+        </main>
+
+        <footer>
+            Smart Employee Shift Scheduler |
+            College Project
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
